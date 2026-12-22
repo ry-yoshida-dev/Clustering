@@ -3,10 +3,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import numpy as np
+from array_type import BoolArray, IntegerArray
 from scipy.sparse import coo_array
 from scipy.sparse.csgraph import connected_components
 
-from ....types import BoolArray, IntegerArray
 from .shared_neighbor_graph import SharedNeighborGraph
 
 

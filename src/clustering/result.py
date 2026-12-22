@@ -5,9 +5,8 @@ from dataclasses import dataclass, field
 from typing import cast, override
 
 import numpy as np
+from array_type import BoolArray
 from numpy.typing import ArrayLike, DTypeLike, NDArray
-
-from .types import BoolArray
 
 
 @dataclass(frozen=True)

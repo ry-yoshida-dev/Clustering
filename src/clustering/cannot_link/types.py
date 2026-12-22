@@ -2,6 +2,6 @@
 
 from __future__ import annotations
 
-from ..types import BoolArray
+from array_type import BoolArray
 
 type NegativeMatrix = BoolArray

@@ -4,9 +4,9 @@ from dataclasses import dataclass, field
 from typing import Self
 
 import numpy as np
+from array_type import IntegerArray, NumericArray
 from sklearn.neighbors import NearestNeighbors
 
-from ....types import IntegerArray, NumericArray
 from .core_point_labeling import CorePointLabeling
 from .metric import SNNMetric
 from .shared_neighbor_graph import SharedNeighborGraph

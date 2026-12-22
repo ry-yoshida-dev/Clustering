@@ -3,11 +3,11 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 
+from array_type import IntegerArray, NumericArray
 from sklearn.exceptions import NotFittedError
 
 from ..method import ClusteringMethod
 from ..result import ClusteringLabels
-from ..types import IntegerArray, NumericArray
 from .types import NegativeMatrix
 
 

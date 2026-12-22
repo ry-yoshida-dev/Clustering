@@ -4,8 +4,8 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import IntegerArray, NumericArray
 
-from ....types import IntegerArray, NumericArray
 from ...processor import CannotLinkClusteringProcessor
 from ...types import NegativeMatrix
 from .estimator import ConstrainedAgglomerativeClustering

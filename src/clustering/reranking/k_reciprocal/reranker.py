@@ -3,9 +3,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import numpy as np
+from array_type import BoolArray, FloatArray, IntegerArray, NumericArray
 from scipy.spatial.distance import cdist
 
-from ...types import BoolArray, FloatArray, IntegerArray, NumericArray
 from .metric import KReciprocalMetric
 from .reciprocal_neighbors import KReciprocalNeighbors
 

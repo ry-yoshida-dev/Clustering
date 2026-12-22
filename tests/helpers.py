@@ -1,8 +1,7 @@
 from __future__ import annotations
 
 import numpy as np
-
-from clustering.types import NumericArray
+from array_type import NumericArray
 
 
 def two_blobs(*, seed: int = 0) -> NumericArray:

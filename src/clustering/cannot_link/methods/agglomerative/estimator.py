@@ -4,9 +4,9 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 
 import numpy as np
+from array_type import BoolArray, FloatArray, IntegerArray, NumericArray
 
 from ....linkage import AgglomerativeLinkage
-from ....types import BoolArray, FloatArray, IntegerArray, NumericArray
 from ...inputs import CannotLinkClusteringInputs
 from ...types import NegativeMatrix
 

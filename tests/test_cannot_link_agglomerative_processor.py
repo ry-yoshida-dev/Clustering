@@ -4,12 +4,12 @@ import unittest
 from typing import cast
 
 import numpy as np
+from array_type import IntegerArray, NumericArray
 from scipy.spatial.distance import cdist
 from sklearn.exceptions import NotFittedError
 
 from clustering import AgglomerativeLinkage, CannotLinkAgglomerativeClusteringParameters
 from clustering.cannot_link.types import NegativeMatrix
-from clustering.types import IntegerArray, NumericArray
 
 
 def _two_close_pairs() -> np.ndarray:

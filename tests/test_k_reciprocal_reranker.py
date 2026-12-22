@@ -3,6 +3,7 @@ from __future__ import annotations
 import unittest
 
 import numpy as np
+from array_type import BoolArray, FloatArray, IntegerArray
 from scipy.spatial.distance import cdist
 
 from clustering import (
@@ -12,7 +13,6 @@ from clustering import (
     KReciprocalReranker,
 )
 from clustering.reranking.k_reciprocal import KReciprocalNeighbors
-from clustering.types import BoolArray, FloatArray, IntegerArray
 from tests.helpers import two_blobs
 
 

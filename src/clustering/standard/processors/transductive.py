@@ -3,7 +3,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import override
 
-from ...types import IntegerArray, NumericArray
+from array_type import IntegerArray, NumericArray
+
 from ..processor import ClusteringProcessor
 from .protocols.transductive import TransductiveClusteringLike
 

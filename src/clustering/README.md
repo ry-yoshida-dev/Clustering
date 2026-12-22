@@ -8,7 +8,6 @@ Unified clustering interface. `standard/` covers unconstrained clustering, `cann
 
 | Component | Description |
 |-----------|-------------|
-| [types.py](./types.py) | Shared type aliases (`NumericArray`, `FloatArray`, `IntegerArray`, `BoolArray`). |
 | [method.py](./method.py) | `ClusteringMethod` enum of available clustering methods. |
 | [linkage.py](./linkage.py) | `AgglomerativeLinkage` enum of linkage criteria. |
 | [result.py](./result.py) | `ClusteringLabels`, the shared label result type. |

@@ -4,8 +4,7 @@ from dataclasses import dataclass
 from typing import ClassVar
 
 import numpy as np
-
-from ....types import BoolArray, IntegerArray
+from array_type import BoolArray, IntegerArray
 
 
 @dataclass(frozen=True)
