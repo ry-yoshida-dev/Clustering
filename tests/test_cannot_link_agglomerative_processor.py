@@ -9,7 +9,7 @@ from scipy.spatial.distance import cdist
 from sklearn.exceptions import NotFittedError
 
 from clustering import AgglomerativeLinkage, CannotLinkAgglomerativeClusteringParameters
-from clustering.cannot_link.types import NegativeMatrix
+from clustering.algorithms.cannot_link.types import NegativeMatrix
 
 
 def _two_close_pairs() -> np.ndarray:

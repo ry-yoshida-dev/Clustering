@@ -1,0 +1,6 @@
+method: Agglomerative
+parameters:
+  n_clusters: null
+  distance_threshold: 0.3
+  metric: precomputed
+  linkage: single

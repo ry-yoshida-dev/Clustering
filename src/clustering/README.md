@@ -2,15 +2,14 @@
 
 ## Overview
 
-Unified clustering interface. `standard/` covers unconstrained clustering, `cannot_link/` clustering where marked pairs of points must not share a cluster, and `reranking/` distance refinement that feeds precomputed-distance methods.
+Unified clustering interface: the algorithms, the shared types they use, and YAML presets that build them.
 
 ## Components
 
 | Component | Description |
 |-----------|-------------|
 | [method.py](./method.py) | `ClusteringMethod` enum of available clustering methods. |
-| [linkage.py](./linkage.py) | `AgglomerativeLinkage` enum of linkage criteria. |
 | [result.py](./result.py) | `ClusteringLabels`, the shared label result type. |
-| [standard/](./standard/README.md) | Unconstrained clustering. |
-| [cannot_link/](./cannot_link/README.md) | Cannot-link constrained clustering. |
-| [reranking/](./reranking/README.md) | Distance re-ranking into precomputed distance matrices. |
+| [parameter_builder.py](./parameter_builder.py) | `build_method_parameters`, building the parameters of the method a config section names. |
+| [algorithms/](./algorithms/README.md) | Unconstrained clustering, cannot-link clustering, and distance re-ranking. |
+| [config/](./config/README.md) | YAML presets of every algorithm, one folder per algorithm group. |

@@ -4,7 +4,7 @@ import unittest
 
 from sklearn.exceptions import NotFittedError
 
-from clustering.standard.methods import DBSCANMetric, DBSCANParameters
+from clustering.algorithms.standard.methods import DBSCANMetric, DBSCANParameters
 from tests.helpers import two_blobs
 
 

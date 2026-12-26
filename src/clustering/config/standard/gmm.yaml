@@ -1,0 +1,5 @@
+method: GMM
+parameters:
+  n_components: 2
+  covariance_type: full
+  random_state: 810

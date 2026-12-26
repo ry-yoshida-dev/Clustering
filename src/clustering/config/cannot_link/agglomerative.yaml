@@ -1,0 +1,4 @@
+method: Agglomerative
+parameters:
+  distance_threshold: 0.3
+  linkage: complete

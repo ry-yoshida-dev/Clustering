@@ -9,7 +9,7 @@ from sklearn.exceptions import NotFittedError
 from sklearn.neighbors import NearestNeighbors
 
 from clustering import ClusteringMethod
-from clustering.standard.methods.snn import (
+from clustering.algorithms.standard.methods.snn import (
     CorePointLabeling,
     SharedNearestNeighborClustering,
     SharedNeighborGraph,

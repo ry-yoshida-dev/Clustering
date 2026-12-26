@@ -35,6 +35,19 @@ result = processor.fit_predict(X)
 print(result.labels)
 ```
 
+Build from a config section naming the method, starting from the YAML presets in [src/clustering/config/](src/clustering/config/README.md):
+
+```python
+from omegaconf import OmegaConf
+
+from clustering import ClusteringConfigLoader
+
+cfg = OmegaConf.create(
+    {"method": "DBSCAN", "parameters": {"eps": 0.5, "min_samples": 4}}
+)
+processor = ClusteringConfigLoader(cfg).build_processor()
+```
+
 Re-rank distances first, then cluster them as a precomputed matrix:
 
 ```python
