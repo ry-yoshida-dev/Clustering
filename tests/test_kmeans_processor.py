@@ -7,7 +7,7 @@ from sklearn.cluster import KMeans
 from sklearn.exceptions import NotFittedError
 
 from clustering import KMeansInitialization, KMeansParameters
-from clustering.standard.processors import InductiveClusteringProcessor
+from clustering.algorithms.standard.processors import InductiveClusteringProcessor
 from tests.helpers import two_blobs
 
 

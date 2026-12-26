@@ -3,10 +3,10 @@ from typing import override
 
 from sklearn.cluster import AgglomerativeClustering
 
-from ....linkage import AgglomerativeLinkage
-from ....method import ClusteringMethod
+from .....method import ClusteringMethod
 from ...parameter import ClusteringParameters
 from ...processors import TransductiveClusteringProcessor
+from .linkage import AgglomerativeLinkage
 from .metric import AgglomerativeMetric
 
 

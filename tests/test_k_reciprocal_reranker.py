@@ -12,7 +12,7 @@ from clustering import (
     KReciprocalMetric,
     KReciprocalReranker,
 )
-from clustering.reranking.k_reciprocal import KReciprocalNeighbors
+from clustering.algorithms.reranking.k_reciprocal import KReciprocalNeighbors
 from tests.helpers import two_blobs
 
 

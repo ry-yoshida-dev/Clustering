@@ -3,7 +3,7 @@ from typing import override
 
 from sklearn.mixture import GaussianMixture
 
-from ....method import ClusteringMethod
+from .....method import ClusteringMethod
 from ...parameter import ClusteringParameters
 from ...processors import InductiveClusteringProcessor
 from .covariance_type import GMMCovarianceType

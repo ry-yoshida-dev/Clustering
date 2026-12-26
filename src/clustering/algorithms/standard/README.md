@@ -16,7 +16,7 @@ Unconstrained clustering: parameter dataclasses build processors with `fit` and 
 ## Examples
 
 ```python
-from clustering.standard import KMeansParameters
+from clustering.algorithms.standard import KMeansParameters
 
 proc = KMeansParameters(n_clusters=2, random_state=42).build_processor()
 result = proc.fit_predict(X)

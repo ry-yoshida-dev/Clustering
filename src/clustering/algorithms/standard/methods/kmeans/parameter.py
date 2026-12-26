@@ -3,7 +3,7 @@ from typing import override
 
 from sklearn.cluster import KMeans
 
-from ....method import ClusteringMethod
+from .....method import ClusteringMethod
 from ...parameter import ClusteringParameters
 from ...processors import InductiveClusteringProcessor
 from .initialization import KMeansInitialization

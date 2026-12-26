@@ -1,4 +1,4 @@
-from ....linkage import AgglomerativeLinkage
+from .linkage import AgglomerativeLinkage
 from .metric import AgglomerativeMetric
 from .parameter import AgglomerativeClusteringParameters
 

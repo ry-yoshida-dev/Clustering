@@ -5,7 +5,7 @@ from typing import override
 
 from array_type import IntegerArray, NumericArray
 
-from ...result import ClusteringLabels
+from ....result import ClusteringLabels
 from ..processor import ClusteringProcessor
 from .protocols.inductive import InductiveClusteringLike
 

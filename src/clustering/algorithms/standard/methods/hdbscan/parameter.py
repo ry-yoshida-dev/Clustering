@@ -3,7 +3,7 @@ from typing import override
 
 from sklearn.cluster import HDBSCAN
 
-from ....method import ClusteringMethod
+from .....method import ClusteringMethod
 from ...parameter import ClusteringParameters
 from ...processors import TransductiveClusteringProcessor
 from .algorithm import HDBSCANAlgorithm

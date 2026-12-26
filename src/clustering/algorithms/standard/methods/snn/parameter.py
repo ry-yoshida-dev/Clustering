@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from typing import override
 
-from ....method import ClusteringMethod
+from .....method import ClusteringMethod
 from ...parameter import ClusteringParameters
 from ...processors import TransductiveClusteringProcessor
 from .estimator import SharedNearestNeighborClustering

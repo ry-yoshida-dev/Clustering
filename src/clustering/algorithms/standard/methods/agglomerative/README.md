@@ -2,7 +2,7 @@
 
 ## Overview
 
-Parameters for scikit-learn `AgglomerativeClustering`, stopping at either `n_clusters` or `distance_threshold`. `AgglomerativeLinkage` is re-exported from the shared [linkage.py](../../../linkage.py).
+Parameters for scikit-learn `AgglomerativeClustering`, stopping at either `n_clusters` or `distance_threshold`. Cannot-link agglomerative clustering shares its `AgglomerativeLinkage`.
 
 ## Components
 
@@ -10,6 +10,7 @@ Parameters for scikit-learn `AgglomerativeClustering`, stopping at either `n_clu
 |-----------|-------------|
 | [parameter.py](./parameter.py) | `AgglomerativeClusteringParameters`. |
 | [metric.py](./metric.py) | `AgglomerativeMetric` enum of supported distance metrics. |
+| [linkage.py](./linkage.py) | `AgglomerativeLinkage` enum of linkage criteria. |
 
 ## Examples
 

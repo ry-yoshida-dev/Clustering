@@ -1,8 +1,8 @@
 from dataclasses import dataclass
 from typing import override
 
-from ....linkage import AgglomerativeLinkage
-from ....method import ClusteringMethod
+from .....method import ClusteringMethod
+from ....standard.methods.agglomerative import AgglomerativeLinkage
 from ...parameter import CannotLinkClusteringParameters
 from ...processor import CannotLinkClusteringProcessor
 from .estimator import ConstrainedAgglomerativeClustering

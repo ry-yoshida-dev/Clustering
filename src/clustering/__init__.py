@@ -1,14 +1,12 @@
-from .cannot_link import (
+from .algorithms.cannot_link import (
     CannotLinkAgglomerativeClusteringParameters,
     CannotLinkClusteringParameters,
     CannotLinkClusteringProcessor,
 )
-from .linkage import AgglomerativeLinkage
-from .method import ClusteringMethod
-from .reranking import KReciprocalMetric, KReciprocalReranker
-from .result import ClusteringLabels
-from .standard import (
+from .algorithms.reranking import KReciprocalMetric, KReciprocalReranker
+from .algorithms.standard import (
     AgglomerativeClusteringParameters,
+    AgglomerativeLinkage,
     AgglomerativeMetric,
     ClusteringParameters,
     ClusteringProcessor,
@@ -27,6 +25,8 @@ from .standard import (
     SNNMetric,
     SNNParameters,
 )
+from .method import ClusteringMethod
+from .result import ClusteringLabels
 
 __all__ = [
     "AgglomerativeClusteringParameters",
