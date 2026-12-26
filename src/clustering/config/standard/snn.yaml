@@ -1,0 +1,6 @@
+method: SNN
+parameters:
+  n_neighbors: 10
+  min_shared_neighbors: 3
+  min_samples: 5
+  metric: euclidean

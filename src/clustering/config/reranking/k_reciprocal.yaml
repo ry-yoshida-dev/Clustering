@@ -1,0 +1,4 @@
+n_reciprocal_neighbors: 20
+n_expansion_neighbors: 6
+original_distance_weight: 0.0
+metric: euclidean

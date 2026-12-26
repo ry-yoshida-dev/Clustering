@@ -1,0 +1,7 @@
+method: DBSCAN
+parameters:
+  eps: 0.5
+  min_samples: 2
+  metric: euclidean
+  algorithm: auto
+  leaf_size: 30

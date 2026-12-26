@@ -1,3 +1,4 @@
+from .config_loader import ClusteringConfigLoader
 from .methods import (
     AgglomerativeClusteringParameters,
     AgglomerativeLinkage,
@@ -24,6 +25,7 @@ __all__ = [
     "AgglomerativeClusteringParameters",
     "AgglomerativeLinkage",
     "AgglomerativeMetric",
+    "ClusteringConfigLoader",
     "ClusteringParameters",
     "ClusteringProcessor",
     "DBSCANAlgorithm",

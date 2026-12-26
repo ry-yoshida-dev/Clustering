@@ -10,6 +10,7 @@ Unconstrained clustering: parameter dataclasses build processors with `fit` and 
 |-----------|-------------|
 | [parameter.py](./parameter.py) | Abstract base class for clustering parameters. |
 | [processor.py](./processor.py) | Abstract base class for clustering processors. |
+| [config_loader.py](./config_loader.py) | `ClusteringConfigLoader`, building parameters and processors from a config section. |
 | [processors/](./processors/README.md) | Concrete processors wrapping cluster estimators. |
 | [methods/](./methods/README.md) | Per-method parameter classes and enums. |
 

@@ -10,6 +10,7 @@ Cannot-link constrained clustering of a precomputed distance matrix `X`, given `
 |-----------|-------------|
 | [parameter.py](./parameter.py) | Abstract base class for cannot-link clustering parameters. |
 | [processor.py](./processor.py) | Abstract base class for cannot-link clustering processors. |
+| [config_loader.py](./config_loader.py) | `CannotLinkClusteringConfigLoader`, building parameters and processors from a config section. |
 | [inputs.py](./inputs.py) | `CannotLinkClusteringInputs`, validating `X` and `negative_matrix` before clustering. |
 | [types.py](./types.py) | `NegativeMatrix` type alias. |
 | [methods/](./methods/README.md) | Cannot-link clustering methods. |

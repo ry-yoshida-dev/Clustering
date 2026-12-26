@@ -1,0 +1,16 @@
+method: HDBSCAN
+parameters:
+  min_cluster_size: 5
+  min_samples: null
+  cluster_selection_epsilon: 0.0
+  max_cluster_size: null
+  metric: euclidean
+  metric_params: null
+  alpha: 1.0
+  algorithm: auto
+  leaf_size: 40
+  n_jobs: null
+  cluster_selection_method: eom
+  is_single_cluster_allowed: false
+  store_centers: null
+  is_input_copied: true
