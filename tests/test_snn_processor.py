@@ -99,10 +99,35 @@ class TestSNNProcessor(unittest.TestCase):
         proc = SNNParameters(n_neighbors=10).build_processor()
         self.assertFalse(hasattr(proc, "predict"))
 
-    def test_too_few_samples_raises(self) -> None:
+    def test_too_few_samples_are_all_noise(self) -> None:
         proc = SNNParameters(n_neighbors=10).build_processor()
+        for n_samples in (1, 10):
+            with self.subTest(n_samples=n_samples):
+                out = proc.fit_predict(two_blobs()[:n_samples])
+                np.testing.assert_array_equal(out.labels, [-1] * n_samples)
+
+    def test_fewest_samples_are_clustered(self) -> None:
+        out = (
+            SNNParameters(n_neighbors=10)
+            .build_processor()
+            .fit_predict(two_blobs()[:11])
+        )
+        np.testing.assert_array_equal(out.labels, [0] * 11)
+
+    def test_estimator_rejects_too_few_samples(self) -> None:
+        estimator = SharedNearestNeighborClustering(
+            n_neighbors=10,
+            min_shared_neighbors=3,
+            min_samples=5,
+            metric=SNNMetric.EUCLIDEAN,
+        )
         with self.assertRaises(ValueError):
-            _ = proc.fit_predict(two_blobs()[:10])
+            _ = estimator.fit_predict(two_blobs()[:10])
+
+    def test_too_few_samples_of_a_non_square_precomputed_matrix_raise(self) -> None:
+        proc = SNNParameters(metric=SNNMetric.PRECOMPUTED).build_processor()
+        with self.assertRaises(ValueError):
+            _ = proc.fit_predict(two_blobs()[:3])
 
     def test_non_square_precomputed_raises(self) -> None:
         proc = SNNParameters(

@@ -94,6 +94,22 @@ class HDBSCANParameters(ClusteringParameters):
         if self.alpha <= 0:
             raise ValueError("alpha must be greater than 0")
 
+    @property
+    def min_clusterable_samples(self) -> int:
+        """
+        Get the fewest samples HDBSCAN can run on.
+
+        Returns
+        -------
+        int
+            The samples of a core point's neighborhood, and at least the two that
+            scikit-learn requires.
+        """
+        neighborhood_size = (
+            self.min_cluster_size if self.min_samples is None else self.min_samples
+        )
+        return max(2, neighborhood_size)
+
     @override
     def build_processor(self) -> TransductiveClusteringProcessor:
         hdbscan_processor: HDBSCAN = HDBSCAN(
@@ -118,4 +134,5 @@ class HDBSCANParameters(ClusteringParameters):
             method=ClusteringMethod.HDBSCAN,
             processor=hdbscan_processor,
             is_precomputed_metric=self.metric == HDBSCANMetric.PRECOMPUTED,
+            min_clusterable_samples=self.min_clusterable_samples,
         )

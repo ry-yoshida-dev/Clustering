@@ -2,7 +2,7 @@
 
 ## Overview
 
-Parameters for scikit-learn `HDBSCAN`. Noise points are labeled `-1`; `predict` on unseen data is not supported.
+Parameters for scikit-learn `HDBSCAN`. Noise points are labeled `-1`, and so is every point when there are fewer than `min_samples` (`min_cluster_size` when unset) or only one; `predict` on unseen data is not supported.
 
 ## Components
 
