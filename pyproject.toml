@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "clustering"
-version = "0.0.1"
+version = "0.1.1"
 authors = [
   { name = "Ryuto Yoshida" },
 ]
@@ -18,9 +18,9 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 dependencies = [
-    "array-type @ git+https://github.com/ry-yoshida-dev/ArrayType.git@main",
-    "dataclass-initializer @ git+https://github.com/ry-yoshida-dev/DataclassInitializer.git@main",
-    "dictconfig-handler @ git+https://github.com/ry-yoshida-dev/DictConfigHandler.git@auto-refactoring",
+    "array-type>=0.1.0",
+    "dataclass-initializer>=0.2.0",
+    "dictconfig-handler>=0.2.0",
     "numpy>=2.2",
     "omegaconf>=2.3",
     "scikit-learn>=1.3",
@@ -69,3 +69,13 @@ ignore = ["E501"]
 
 [tool.uv]
 exclude-newer = "7 days"
+exclude-newer-package = {array-type = false, dataclass-initializer = false, dictconfig-handler = false}
+
+[[tool.uv.index]]
+name = "ry-yoshida-dev"
+url = "https://ry-yoshida-dev.github.io/python-index/simple/"
+
+[tool.uv.sources]
+array-type = {index = "ry-yoshida-dev"}
+dataclass-initializer = {index = "ry-yoshida-dev"}
+dictconfig-handler = {index = "ry-yoshida-dev"}
