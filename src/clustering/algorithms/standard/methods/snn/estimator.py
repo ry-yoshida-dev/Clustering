@@ -7,7 +7,7 @@ import numpy as np
 from array_type import IntegerArray, NumericArray
 from sklearn.neighbors import NearestNeighbors
 
-from .core_point_labeling import CorePointLabeling
+from .core_point_labeler import CorePointLabeler
 from .metric import SNNMetric
 from .shared_neighbor_graph import SharedNeighborGraph
 
@@ -28,7 +28,7 @@ class SharedNearestNeighborClustering:
     2. Link two points only if each is in the other's neighbor list, and weight
        the link by the number of neighbors they share (see SharedNeighborGraph).
     3. Keep strong links, whose weight is at least min_shared_neighbors.
-    4. Label points around core points (see CorePointLabeling).
+    4. Label points around core points (see CorePointLabeler).
 
     Attributes
     ----------
@@ -136,7 +136,7 @@ class SharedNearestNeighborClustering:
         strong_links = SharedNeighborGraph.from_neighbors(
             self._nearest_neighbors(X)
         ).strong_links(self.min_shared_neighbors)
-        return CorePointLabeling(
+        return CorePointLabeler(
             strong_links=strong_links,
             n_samples=len(X),
             min_samples=self.min_samples,
