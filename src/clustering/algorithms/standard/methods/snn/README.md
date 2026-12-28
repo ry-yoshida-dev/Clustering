@@ -2,7 +2,7 @@
 
 ## Overview
 
-Density-based shared nearest neighbor (SNN) clustering (Ertoz, Steinbach, and Kumar 2003), implemented from scratch because scikit-learn does not provide it. Similarity is the number of nearest neighbors two points share, which makes the method robust to clusters of differing density and to high-dimensional data.
+Density-based shared nearest neighbor (SNN) clustering (Ertoz, Steinbach, and Kumar 2003), implemented from scratch because scikit-learn does not provide it. Similarity is the number of nearest neighbors two points share, which makes the method robust to clusters of differing density and to high-dimensional data. The processor labels every point as noise (`-1`) when there are no more than `n_neighbors` of them.
 
 ## Components
 

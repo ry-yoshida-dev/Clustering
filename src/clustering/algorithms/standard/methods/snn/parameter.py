@@ -40,6 +40,18 @@ class SNNParameters(ClusteringParameters):
             self.n_neighbors, self.min_shared_neighbors, self.min_samples
         )
 
+    @property
+    def min_clusterable_samples(self) -> int:
+        """
+        Get the fewest samples among which each has n_neighbors others.
+
+        Returns
+        -------
+        int
+            One more than n_neighbors.
+        """
+        return self.n_neighbors + 1
+
     @override
     def build_processor(self) -> TransductiveClusteringProcessor:
         algorithm = SharedNearestNeighborClustering(
@@ -52,4 +64,5 @@ class SNNParameters(ClusteringParameters):
             method=ClusteringMethod.SNN,
             processor=algorithm,
             is_precomputed_metric=self.metric == SNNMetric.PRECOMPUTED,
+            min_clusterable_samples=self.min_clusterable_samples,
         )
