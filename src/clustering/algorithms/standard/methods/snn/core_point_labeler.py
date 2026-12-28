@@ -11,7 +11,7 @@ from .shared_neighbor_graph import SharedNeighborGraph
 
 
 @dataclass(frozen=True)
-class CorePointLabeling:
+class CorePointLabeler:
     """
     Cluster labeling of a strong-link graph around its core points.
 

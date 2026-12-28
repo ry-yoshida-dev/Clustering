@@ -10,7 +10,7 @@ from sklearn.neighbors import NearestNeighbors
 
 from clustering import ClusteringMethod
 from clustering.algorithms.standard.methods.snn import (
-    CorePointLabeling,
+    CorePointLabeler,
     SharedNearestNeighborClustering,
     SharedNeighborGraph,
     SNNMetric,
@@ -175,7 +175,7 @@ class TestSharedNeighborGraph(unittest.TestCase):
         np.testing.assert_array_equal(batched.shared_counts, single_batch.shared_counts)
 
 
-class TestCorePointLabeling(unittest.TestCase):
+class TestCorePointLabeler(unittest.TestCase):
     @staticmethod
     def _undirected_graph(
         links: list[tuple[int, int, int]],
@@ -201,7 +201,7 @@ class TestCorePointLabeling(unittest.TestCase):
             + self._clique_links([2, 5, 6, 8], 5)
             + [(0, 1, 2), (0, 2, 5)]
         )
-        labels = CorePointLabeling(
+        labels = CorePointLabeler(
             strong_links=graph, n_samples=9, min_samples=3
         ).labels()
         np.testing.assert_array_equal(labels[[0]], labels[[2]])
@@ -213,14 +213,14 @@ class TestCorePointLabeling(unittest.TestCase):
             + self._clique_links([1, 3, 4, 7], 5)
             + self._clique_links([2, 5, 6, 8], 5)
         )
-        labels = CorePointLabeling(
+        labels = CorePointLabeler(
             strong_links=graph, n_samples=9, min_samples=3
         ).labels()
         np.testing.assert_array_equal(labels[[0]], labels[[2]])
 
     def test_point_without_core_link_is_noise(self) -> None:
         graph = self._undirected_graph(self._clique_links([0, 1, 2, 3], 5))
-        labels = CorePointLabeling(
+        labels = CorePointLabeler(
             strong_links=graph, n_samples=5, min_samples=3
         ).labels()
         np.testing.assert_array_equal(labels, np.array([0, 0, 0, 0, -1]))

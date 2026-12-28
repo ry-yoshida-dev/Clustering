@@ -12,7 +12,7 @@ Density-based shared nearest neighbor (SNN) clustering (Ertoz, Steinbach, and Ku
 | [metric.py](./metric.py) | `SNNMetric` enum of distances used for the nearest neighbor search. |
 | [estimator.py](./estimator.py) | `SharedNearestNeighborClustering`, the scikit-learn-style estimator. |
 | [shared_neighbor_graph.py](./shared_neighbor_graph.py) | `SharedNeighborGraph`, mutual k-nearest-neighbor links weighted by shared neighbor count. |
-| [core_point_labeling.py](./core_point_labeling.py) | `CorePointLabeling`, which labels clusters around core points and marks the rest as noise. |
+| [core_point_labeler.py](./core_point_labeler.py) | `CorePointLabeler`, which labels clusters around core points and marks the rest as noise. |
 
 ## Examples
 
