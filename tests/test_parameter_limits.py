@@ -55,6 +55,7 @@ class TestParameterLimits(unittest.TestCase):
             (snn, "min_shared_neighbors", 4, 5),
             (snn, "min_samples", 1, 0),
             (snn, "min_samples", 5, 6),
+            (snn, "n_neighbors", 2, 1),
         ]
         for parameters, name, accepted, rejected in limits:
             with self.subTest(
