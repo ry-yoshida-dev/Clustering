@@ -78,9 +78,19 @@ class TestClusteringLabels(unittest.TestCase):
     def test_array_conversion_respects_copy_contract(self) -> None:
         cl = ClusteringLabels([0, 1, 2])
         self.assertIs(np.asarray(cl), cl.labels)
+        self.assertIs(np.asarray(cl, dtype=np.int64), cl.labels)
         self.assertEqual(np.asarray(cl, dtype=np.int32).dtype, np.int32)
         with self.assertRaises(ValueError):
             _ = np.array(cl, dtype=np.int32, copy=False)
+
+    def test_expanded_labels_without_noise_are_the_labels(self) -> None:
+        self.assertEqual(ClusteringLabels([2, 0, 2]).expanded_labels, [2, 0, 2])
+
+    def test_labels_differ_from_other_types_and_noise_labels(self) -> None:
+        self.assertNotEqual(ClusteringLabels([0, 1]), [0, 1])
+        self.assertNotEqual(
+            ClusteringLabels([0, 1]), ClusteringLabels([0, 1], noise_label=0)
+        )
 
     def test_tuple_input_is_a_sequence(self) -> None:
         cl = ClusteringLabels((0, 1, 2))

@@ -182,6 +182,30 @@ class TestKReciprocalReranker(unittest.TestCase):
         np.fill_diagonal(expected, 0.0)
         return expected
 
+    def test_distances_are_scaled_whatever_their_size(self) -> None:
+        x = two_blobs()
+        for scale in (1e-3, 1e3):
+            with self.subTest(scale=scale):
+                reranked = KReciprocalReranker(
+                    n_reciprocal_neighbors=10, original_distance_weight=0.5
+                ).rerank(x * scale)
+                expected = KReciprocalReranker(
+                    n_reciprocal_neighbors=10, original_distance_weight=0.5
+                ).rerank(x)
+                np.testing.assert_allclose(reranked, expected, atol=1e-9)
+
+    def test_identical_points_have_no_distance(self) -> None:
+        reranked = KReciprocalReranker(
+            n_reciprocal_neighbors=2,
+            n_expansion_neighbors=1,
+            original_distance_weight=1.0,
+        ).rerank(np.ones((4, 2)))
+        np.testing.assert_array_equal(reranked, np.zeros((4, 4)))
+
+    def test_one_dimensional_input_raises(self) -> None:
+        with self.assertRaisesRegex(ValueError, "2-D"):
+            _ = KReciprocalReranker().rerank(np.zeros(30))
+
     def test_non_finite_input_raises(self) -> None:
         x = two_blobs()
         x[0, 0] = np.nan
@@ -211,6 +235,16 @@ class TestKReciprocalNeighbors(unittest.TestCase):
         self.assertFalse(is_member[3, 2])
         np.testing.assert_array_equal(np.diagonal(is_member), np.ones(4, dtype=bool))
         np.testing.assert_array_equal(neighbors.sizes(), [1, 2, 2, 1])
+
+    def test_ranking_that_is_not_square_raises(self) -> None:
+        for shape in ((3, 4), (3,)):
+            with (
+                self.subTest(shape=shape),
+                self.assertRaisesRegex(ValueError, "square"),
+            ):
+                _ = KReciprocalNeighbors.from_ranking(
+                    np.zeros(shape, dtype=np.int64), 1
+                )
 
     def test_invalid_neighborhood_size_raises(self) -> None:
         ranking = np.tile(np.arange(3), (3, 1))

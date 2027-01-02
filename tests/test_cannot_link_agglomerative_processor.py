@@ -106,6 +106,33 @@ class TestCannotLinkAgglomerativeProcessor(unittest.TestCase):
         self.assertEqual(out.labels[2], out.labels[3])
         self.assertEqual(out.num_clusters(), 2)
 
+    def test_distances_that_are_not_square_or_finite_raise(self) -> None:
+        proc = CannotLinkAgglomerativeClusteringParameters().build_processor()
+        for distances, message in (
+            (np.zeros((2, 3)), "square"),
+            (np.array([[0.0, np.inf], [np.inf, 0.0]]), "finite"),
+        ):
+            with (
+                self.subTest(message=message),
+                self.assertRaisesRegex(ValueError, message),
+            ):
+                _ = proc.fit_predict(
+                    distances, np.zeros_like(distances, dtype=np.bool_)
+                )
+
+    def test_points_merge_up_to_the_threshold(self) -> None:
+        distances = np.array([[0.0, 0.5], [0.5, 0.0]])
+        for threshold, cluster_count in ((0.5, 1), (0.499, 2)):
+            with self.subTest(threshold=threshold):
+                out = (
+                    CannotLinkAgglomerativeClusteringParameters(
+                        distance_threshold=threshold
+                    )
+                    .build_processor()
+                    .fit_predict(distances, np.zeros((2, 2), dtype=np.bool_))
+                )
+                self.assertEqual(out.num_clusters(), cluster_count)
+
     def test_negative_matrix_shape_mismatch_raises(self) -> None:
         distance_matrix = _two_close_pairs()
         negative_matrix = np.zeros((3, 3), dtype=bool)

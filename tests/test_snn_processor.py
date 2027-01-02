@@ -124,6 +124,26 @@ class TestSNNProcessor(unittest.TestCase):
         with self.assertRaises(ValueError):
             _ = estimator.fit_predict(two_blobs()[:10])
 
+    def test_estimator_keeps_the_labels_of_its_fit(self) -> None:
+        estimator = SharedNearestNeighborClustering(
+            n_neighbors=10,
+            min_shared_neighbors=3,
+            min_samples=5,
+            metric=SNNMetric.EUCLIDEAN,
+        )
+        labels = estimator.fit(two_blobs()).labels_
+        assert labels is not None
+        np.testing.assert_array_equal(labels, estimator.fit_predict(two_blobs()))
+
+    def test_one_dimensional_input_raises(self) -> None:
+        proc = SNNParameters(n_neighbors=10).build_processor()
+        for n_samples in (5, 20):
+            with (
+                self.subTest(n_samples=n_samples),
+                self.assertRaisesRegex(ValueError, "2-D"),
+            ):
+                _ = proc.fit_predict(np.arange(n_samples, dtype=np.float64))
+
     def test_too_few_samples_of_a_non_square_precomputed_matrix_raise(self) -> None:
         proc = SNNParameters(metric=SNNMetric.PRECOMPUTED).build_processor()
         with self.assertRaises(ValueError):
@@ -160,6 +180,16 @@ class TestSharedNeighborGraph(unittest.TestCase):
         strong = graph.strong_links(2)
         self.assertTrue(np.all(strong.shared_counts >= 2))
         self.assertLess(len(strong.sources), len(graph.sources))
+        # Each pair of points 0, 1 and 3 shares exactly two neighbours, which is just enough.
+        np.testing.assert_array_equal(strong.sources, [0, 0, 1, 1, 3, 3])
+        np.testing.assert_array_equal(strong.targets, [1, 3, 0, 3, 0, 1])
+        self.assertEqual(len(graph.strong_links(3).sources), 0)
+
+    def test_points_without_neighbors_have_no_links(self) -> None:
+        graph = SharedNeighborGraph.from_neighbors(np.empty((3, 0), dtype=np.int64))
+        self.assertEqual(len(graph.sources), 0)
+        with self.assertRaisesRegex(ValueError, "2-D"):
+            _ = SharedNeighborGraph.from_neighbors(np.array([1, 0]))
 
     def test_batched_construction_matches_single_batch(self) -> None:
         neighbors = (
